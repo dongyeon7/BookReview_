@@ -1,0 +1,61 @@
+var app = require('../app');
+var debug = require('debug')('bookreview:server');
+var http = require('http');
+
+// 환경변수 PORT가 없으면 52273번 포트 사용
+var port = normalizePort(process.env.PORT || '52273');
+app.set('port', port);
+
+var server = http.createServer(app);
+
+// 서버 실행 및 접속 주소 콘솔 출력
+server.listen(port, function () {
+  console.log('Express Server Start..... http://localhost:' + port);
+});
+server.on('error', onError);
+server.on('listening', onListening);
+
+// 포트 값을 숫자나 파이프 이름으로 정리
+function normalizePort(val) {
+  var port = parseInt(val, 10);
+
+  if (isNaN(port)) {
+    return val;
+  }
+  if (port >= 0) {
+    return port;
+  }
+  return false;
+}
+
+// 포트 권한 부족이나 중복 실행 시 에러 메시지 출력 후 종료
+function onError(error) {
+  if (error.syscall !== 'listen') {
+    throw error;
+  }
+
+  var bind = typeof port === 'string'
+    ? 'Pipe ' + port
+    : 'Port ' + port;
+
+  switch (error.code) {
+    case 'EACCES':
+      console.error(bind + ' 포트를 사용할 권한이 없습니다.');
+      process.exit(1);
+      break;
+    case 'EADDRINUSE':
+      console.error(bind + ' 포트가 이미 사용 중입니다.');
+      process.exit(1);
+      break;
+    default:
+      throw error;
+  }
+}
+
+function onListening() {
+  var addr = server.address();
+  var bind = typeof addr === 'string'
+    ? 'pipe ' + addr
+    : 'port ' + addr.port;
+  debug('Listening on ' + bind);
+}

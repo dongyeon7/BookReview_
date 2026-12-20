@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<%#
+  도서 정보 수정 페이지
+%>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>도서수정</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+    <h1>도서 정보 수정 페이지</h1>
+    <a href="/">&lt; 목록으로</a>
+
+    <!-- 도서 수정 폼 (현재 경로로 POST 전송) -->
+    <form method="post" enctype="multipart/form-data">
+        <!-- 1. 기본 정보 -->
+        <fieldset>
+            <legend>기본 정보</legend>
+            <table class="form">
+                <tr>
+                    <td><label>BookId</label></td>
+                    <!-- PK는 수정 불가 처리 -->
+                    <td><input type="text" name="book_id" value="<%= data.book_id %>" size="10" disabled></td>
+                </tr>
+                <tr>
+                    <td><label>제목</label></td>
+                    <td><input type="text" name="title" value="<%= data.title %>" size="70" maxlength="100" required></td>
+                </tr>
+                <tr>
+                    <td><label>저자</label></td>
+                    <td>
+                        <input type="text" name="author" value="<%= data.author %>" size="20" maxlength="30" required>
+                        &nbsp;&nbsp;<label>출판사</label>
+                        <input type="text" name="publisher" value="<%= data.publisher %>" size="20" maxlength="30" required>
+                    </td>
+                </tr>
+            </table>
+        </fieldset>
+
+        <!-- 2. 출판 정보 -->
+        <fieldset>
+            <legend>출판 정보</legend>
+            <table class="form">
+                <tr>
+                    <td><label>ISBN</label></td>
+                    <td>
+                        <input type="text" name="isbn" value="<%= data.isbn %>" size="15" maxlength="15" required>
+                        &nbsp;&nbsp;<label>발행일자</label>
+                        <input type="date" name="pub_date" value="<%= data.pub_date %>" required>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label>쪽수</label></td>
+                    <td>
+                        <input type="number" name="tot_page" value="<%= data.tot_page %>" min="1" style="width: 70px;" required>페이지
+                        &nbsp;&nbsp;<label>정가</label>
+                        <input type="number" name="price" value="<%= data.price %>" min="0" style="width: 100px;" required>원
+                    </td>
+                </tr>
+            </table>
+        </fieldset>
+
+        <!-- 3. 도서 사진 (기존 이미지 미리보기 및 교체) -->
+        <fieldset>
+            <legend>도서 사진</legend>
+            <% if (data.image) { %>
+                <img class="cover" src="/images/<%= data.image %>" alt="도서사진">
+            <% } else { %>
+                <span class="info">등록된 사진 없음</span>
+            <% } %>
+            <input type="file" name="image" accept="image/*">
+            <span class="info">(바꿀 때만 선택)</span>
+        </fieldset>
+
+        <div style="text-align: right; margin-top: 10px;">
+            <input type="submit" value="제출">
+        </div>
+    </form>
+
+    <%- include('partials/footer') %>
+</body>
+</html>

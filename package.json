@@ -1,0 +1,20 @@
+{
+  "name": "bookreview",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MySQL 데이터베이스 기말 과제 - 도서 정보 및 리뷰 관리 (express 프레임워크)",
+  "scripts": {
+    "start": "node ./bin/www"
+  },
+  "dependencies": {
+    "connect-multiparty": "^2.2.0",
+    "cookie-parser": "~1.4.4",
+    "debug": "~2.6.9",
+    "dotenv": "^16.4.5",
+    "ejs": "~2.6.1",
+    "express": "~4.16.1",
+    "http-errors": "~1.6.3",
+    "morgan": "~1.9.1",
+    "mysql": "^2.18.1"
+  }
+}

@@ -1,0 +1,62 @@
+<!-- 보유 도서 목록 페이지 -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>도서 목록 페이지</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+    <h1>보유 도서 목록</h1>
+    <!-- 검색어 입력 시 결과 개수 표시 -->
+    <% if (keyword) { %>
+        <div class="info">'<%= keyword %>' 검색 결과 : <%= data.length %>건 <a href="/">전체목록</a></div>
+    <% } %>
+
+    <!-- 도서 목록 테이블 -->
+    <table class="list">
+        <tr>
+            <th>번호</th>
+            <th>제목</th>
+            <th>저자</th>
+            <th>출판사</th>
+            <th>발행일</th>
+            <th>리뷰수</th>
+            <th>수정</th>
+            <th>삭제</th>
+        </tr>
+        <% if (data.length === 0) { %>
+            <tr><td colspan="8" class="empty">등록된 도서가 없습니다.</td></tr>
+        <% } %>
+        <% data.forEach(function (item) { %>
+        <tr>
+            <td><%= item.book_id %></td>
+            <td class="left"><a href="/review/<%= item.book_id %>"><%= item.title %></a></td>
+            <td><%= item.author %></td>
+            <td><%= item.publisher %></td>
+            <td><%= item.pub_date %></td>
+            <td><%= item.review_cnt %></td>
+            <td><a href="/edit/<%= item.book_id %>">수정</a></td>
+            <td><a href="/delete/<%= item.book_id %>"
+                   onclick="return confirm('<%= item.book_id %>번 도서와 리뷰를 모두 삭제할까요?');">삭제</a></td>
+        </tr>
+        <% }); %>
+    </table>
+
+    <!-- 하단 검색 폼 및 도서 추가 버튼 -->
+    <div class="bottom-bar">
+        <form class="search" method="get" action="/">
+            <select name="field">
+                <option value="title" <%= field === 'title' ? 'selected' : '' %>>제목</option>
+                <option value="author" <%= field === 'author' ? 'selected' : '' %>>저자</option>
+                <option value="publisher" <%= field === 'publisher' ? 'selected' : '' %>>출판사</option>
+            </select>
+            <input type="text" name="keyword" value="<%= keyword %>" placeholder="검색어 입력" size="30">
+            <input type="submit" value="검색">
+        </form>
+        <h3><a href="/insert">도서추가</a></h3>
+    </div>
+
+    <%- include('partials/footer') %>
+</body>
+</html>

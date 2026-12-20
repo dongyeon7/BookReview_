@@ -1,0 +1,22 @@
+<!-- 오류 페이지 -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>오류</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+    <!-- 전달받은 에러 메시지와 상태 코드 출력 -->
+    <h1><%= message %></h1>
+    <h2><%= error.status %></h2>
+
+    <!-- 디버깅용 에러 상세 스택 출력 -->
+    <pre><%= error.stack %></pre>
+    
+    <a href="/">도서목록으로 돌아가기</a>
+
+    
+    <%- include('partials/footer') %>
+</body>
+</html>
